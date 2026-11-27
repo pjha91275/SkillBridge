@@ -62,6 +62,7 @@ graph TD
         AuthEngine["NextAuth.js v4 (OAuth & Credentials + bcryptjs)"]
         ResumeEngine["Resume Extraction Engine (pdf-parse & mammoth.js)"]
         ScoreEngine["100-Point Readiness Scoring Engine"]
+        BridgeAI["BridgeAI Mentor Engine (Google Gemini API)"]
     end
     
     subgraph DataLayer ["Data Persistence & Storage"]
@@ -75,6 +76,7 @@ graph TD
     Routes --> AuthEngine
     Routes --> ResumeEngine
     Routes --> ScoreEngine
+    Routes --> BridgeAI
     Pages --> ScoreEngine
     AuthEngine --> MongooseODM
     ResumeEngine --> MongooseODM
@@ -120,6 +122,10 @@ graph TD
 - **Recharts Analytics**: Visual telemetry featuring readiness trajectories, DSA competency radar charts, skill gap bar charts, and goal completion rates.
 - **Institutional Admin Governance**: Role-protected portal (`/admin`) for student account directories, one-click user deletion, learning resource management, and campus-wide readiness statistics.
 
+### 6. BridgeAI Mentor (Gemini AI Placement Coach)
+- **Context-Aware AI Chatbot (`/dashboard/bridge-ai`)**: Powered by the **Google Gemini API**, **BridgeAI** reads your live SkillBridge profile (target role, skills, projects, DSA progress, weekly goals, and ATS resume score) to deliver personalized placement advice.
+- **4 Specialized Coaching Modes**: Switch seamlessly between **Career Mentor**, **Mock Interview**, **Resume & ATS**, and **DSA Tutor** modes, with quick-start placement prompts and formatted code/markdown responses.
+
 ---
 
 ## 🔮 Current Implementation vs. Future Scope
@@ -163,6 +169,7 @@ $$\text{Readiness Score (100 pts)} = \text{Skills (25)} + \text{Projects (25)} +
 - **Authentication & Security**: **[NextAuth.js v4.24](https://next-auth.js.org/)** (Credentials provider, Google & GitHub OAuth 2.0, JWT session strategy, Edge middleware protection) & **[bcryptjs](https://github.com/dcodeIO/bcrypt.js)** for password hashing.
 - **Data Visualization & Charts**: **[Recharts v3.8](https://recharts.org/)** (Line charts for progress trends, multi-axis Radar charts for DSA competence, Bar charts for skill gap comparisons, and Pie charts for problem difficulty distribution).
 - **Document & Resume Processing**: **[pdf-parse](https://www.npmjs.com/package/pdf-parse)** (binary buffer PDF text extraction) & **[Mammoth.js](https://github.com/mwilliamson/mammoth.js)** (Word .docx text and structural extraction).
+- **AI Career & Placement Mentor**: **[Google Gemini API](https://ai.google.dev/)** (`gemini-3.5-flash`) powering the profile-aware **BridgeAI Mentor** chatbot.
 - **Styling & Design System**: **[Tailwind CSS v4](https://tailwindcss.com/)** (`@theme` tokens, glassmorphic panels, glowing skeleton loaders, custom animations), **[Lucide React](https://lucide.dev/)** icons, **clsx** & **tailwind-merge**.
 - **Code Quality**: **ESLint 9** & **eslint-config-next**.
 
@@ -182,11 +189,12 @@ SkillBridge/
 │   │   ├── admin/login/             # Dedicated admin login gateway
 │   │   ├── login/ & register/       # Student authentication pages
 │   │   ├── dashboard/               # Student features (analytics, dsa-tracker,
-│   │   │                            # hackathons, resume-analyzer, roadmap, goals,
-│   │   │                            # company-readiness, skill-gap, resources, profile)
+│   │   │                            # hackathons, resume-analyzer, bridge-ai, roadmap,
+│   │   │                            # goals, company-readiness, skill-gap, resources, profile)
 │   │   └── api/                     # Node.js API Route Handlers
 │   │       ├── admin/users/         # User directory & deletion
 │   │       ├── auth/                # NextAuth & registration endpoints
+│   │       ├── bridge-ai/           # Gemini-powered BridgeAI Mentor API
 │   │       ├── dsa-tracker/         # DSA stats & problem CRUD
 │   │       ├── hackathons/teammates/# Teammate post recruitment API
 │   │       ├── resume-analyzer/     # PDF/DOCX parsing & Profile Auto-Sync
@@ -217,6 +225,7 @@ SkillBridge/
 | **Resume** | `POST /api/resume-analyzer/sync` | Sync parsed resume data into profile | Authenticated |
 | **Goals** | `GET, POST, DELETE /api/goals` | Manage weekly Kanban/List goals | Authenticated |
 | **Resources**| `GET, POST, DELETE /api/resources` | Query (Students) or moderate (Admin) | Authenticated |
+| **BridgeAI** | `GET, POST /api/bridge-ai` | Check Gemini setup/context & chat with BridgeAI | Authenticated |
 | **Admin** | `GET /api/admin/users`, `DELETE /api/admin/users/[id]` | User directory and account deletion | Admin Only |
 
 ---
@@ -252,6 +261,10 @@ GOOGLE_CLIENT_ID=your_google_client_id
 GOOGLE_CLIENT_SECRET=your_google_client_secret
 GITHUB_CLIENT_ID=your_github_client_id
 GITHUB_CLIENT_SECRET=your_github_client_secret
+
+# AI Career Mentor (Google Gemini API - get key from https://aistudio.google.com/apikey)
+GEMINI_API_KEY=your_gemini_api_key_here
+GEMINI_MODEL=gemini-3.5-flash
 ```
 
 ### 3. Run Development Server

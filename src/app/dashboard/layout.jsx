@@ -19,6 +19,7 @@ import {
   TrendingUp,
   Code,
   Trophy,
+  Sparkles,
 } from "lucide-react";
 
 const sidebarItems = [
@@ -42,6 +43,7 @@ const sidebarItems = [
   { name: "Study Resources", href: "/dashboard/resources", icon: BookOpen },
   { name: "Weekly Goals", href: "/dashboard/goals", icon: CheckSquare },
   { name: "Resume Analyzer", href: "/dashboard/resume-analyzer", icon: FileText },
+  { name: "BridgeAI Mentor", href: "/dashboard/bridge-ai", icon: Sparkles },
   { name: "Settings", href: "/dashboard/settings", icon: Settings },
 ];
 
@@ -89,7 +91,7 @@ export default function DashboardLayout({ children }) {
           isSidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="flex flex-col h-full py-8 justify-between">
+        <div className="flex flex-col h-full py-8 justify-between overflow-y-auto gap-6">
           <div className="px-4 space-y-1.5">
             {sidebarItems.map((item) => {
               const Icon = item.icon;
