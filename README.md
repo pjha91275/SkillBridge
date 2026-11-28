@@ -15,7 +15,7 @@
 
 </div>
 
-> **SkillBridge** is a modern, full-stack campus career acceleration and placement readiness platform for college students. It bridges academic learning and recruitment benchmarks through placement scoring, competitive programming tracking, automated resume parsing & ATS evaluation, role roadmaps, and peer hackathon matching.
+> **SkillBridge** is a modern, full-stack **AI-Integrated placement preparation platform** and campus career accelerator for college students. It bridges academic learning and recruitment benchmarks through Gemini-powered **BridgeAI** mentoring, placement scoring, competitive programming tracking, automated resume parsing & ATS evaluation, role roadmaps, and peer hackathon matching.
 🌐 **Hosted Deployment**: [https://skillbridgehq.vercel.app](https://skillbridgehq.vercel.app) • 📦 **Repository**: [https://github.com/pjha91275/SkillBridge](https://github.com/pjha91275/SkillBridge)
 
 ---
@@ -38,7 +38,8 @@
 
 ## 🌟 Overview
 
-Modern college students often struggle to gauge whether their current skill set aligns with corporate recruitment expectations. **SkillBridge** provides an all-in-one ecosystem that:
+Modern college students often struggle to gauge whether their current skill set aligns with corporate recruitment expectations. **SkillBridge** is an **AI-Integrated placement preparation platform** that:
+- **Delivers AI-Powered Career Mentoring**: Offers personalized placement coaching, mock interviews, resume feedback, and DSA guidance via **BridgeAI Mentor** (Google Gemini API) grounded in each student's live profile.
 - **Quantifies Placement Preparedness**: Computes an objective 100-point **Placement Readiness Score** across academic profiles, projects, DSA progress, certifications, and resume quality.
 - **Pinpoints Skill Gaps**: Highlights missing proficiencies against 10 specialized technical roles and corporate hiring partners.
 - **Tracks Competitive Programming**: Monitors coding problems across 19 algorithmic topics with multi-platform profile integration.
