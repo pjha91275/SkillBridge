@@ -54,13 +54,13 @@ export default function DashboardLayout({ children }) {
   const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
 
   return (
-    <div className="flex flex-1 min-h-[calc(100vh-4rem)] bg-slate-950 text-white relative animate-fade-in">
+    <div className="flex flex-col md:flex-row flex-1 min-h-[calc(100vh-4rem)] bg-slate-950 text-white relative animate-fade-in">
       {/* Background ambient glowing orbs */}
       <div className="absolute top-10 left-10 w-72 h-72 rounded-full bg-indigo-500/5 blur-3xl -z-10 pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-96 h-96 rounded-full bg-violet-500/5 blur-3xl -z-10 pointer-events-none" />
 
       {/* Mobile Sidebar Toggle Header */}
-      <div className="md:hidden flex items-center justify-between w-full bg-slate-950/80 border-b border-white/5 px-4 py-3 sticky top-0 z-40 backdrop-blur-md">
+      <div className="md:hidden flex items-center justify-between w-full shrink-0 bg-slate-950/80 border-b border-white/5 px-4 py-3 sticky top-16 z-40 backdrop-blur-md">
         <span className="text-sm font-extrabold tracking-wider bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">
           SKILLBRIDGE MENU
         </span>
@@ -87,7 +87,7 @@ export default function DashboardLayout({ children }) {
 
       {/* Sidebar Navigation */}
       <aside
-        className={`fixed md:sticky top-16 md:top-0 left-0 z-30 w-64 h-[calc(100vh-4rem)] bg-slate-900/40 border-r border-white/5 backdrop-blur-xl transition-all duration-300 ease-in-out md:translate-x-0 ${
+        className={`fixed md:sticky top-16 md:top-0 left-0 z-30 w-64 h-[calc(100vh-4rem)] pt-14 md:pt-0 bg-slate-900/40 border-r border-white/5 backdrop-blur-xl transition-all duration-300 ease-in-out md:translate-x-0 ${
           isSidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
